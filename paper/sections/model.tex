@@ -1,0 +1,35 @@
+\paragraph{What the coordinator knows.}
+A batch has agents \(N=\{1,\ldots,n\}\) and items \(M\). A complete assignment \(A=(A_1,\ldots,A_n)\) partitions the items into bundles, which may be empty. The input is a utility profile \(V_i(k,x)\). The subscript identifies the agent evaluating the assignment, \(k\) identifies the holder of item \(x\), and \(x\) identifies the item. The coordinator can obtain these values from given preferences or a system model. Our results concern the assignments they support, assuming the values are fixed for the batch.
+
+Agent \(i\)'s utility is the sum of the values it assigns to all item--holder choices. A holder-only item gives utility only to its holder. A recipient-dependent item can also benefit an agent that does not receive it. In the running example, both credits are holder-only, and the slot has recipient-dependent effects. All holder-only items in our constructions have the same value for each possible holder.
+
+\paragraph{What an agent compares.}
+In a directed comparison from \(i\) to \(j\), the two agents exchange their bundles while everyone else keeps theirs. For item \(x\), the amount by which \(i\) prefers holding it to letting \(j\) hold it is
+\[
+ d_{ij}(x)=V_i(i,x)-V_i(j,x).
+\]
+This difference can be negative even when both utilities are nonnegative. For example, an agent that values its own use of the slot at 2 and its teammate's use at 4 gains 2 by passing the slot to that teammate. If \(i\) swaps with \(j\), the gain to \(i\) is
+\begin{equation}
+ \Delta_{ij}(A)=\sum_{x\in A_j}d_{ij}(x)
+                 -\sum_{x\in A_i}d_{ij}(x).
+ \label{eq:gain}
+\end{equation}
+Only the items in the two exchanged bundles can change this gain.
+
+We say the profile has \emph{no chores} when every agent weakly prefers to hold each item rather than let any other agent hold it, so all differences are nonnegative. Utilities are binary if every \(V_i(k,x)\) is 0 or 1.
+
+\begin{definition}[Swap EF1, \cite{aziz2023}]
+An allocation is EF1 if every ordered pair \((i,j)\) of distinct agents admits a deletion of at most one item from \(A_i\cup A_j\) that leaves agent \(i\)'s swap gain nonpositive. The deletion is applied when evaluating either outcome in that comparison.
+\end{definition}
+
+The same allocation must pass every directed comparison. The item set aside can vary. In particular, when \(d_{ij}(x)<0\) for an item held by \(i\), deleting from the comparing agent's bundle may be the way to remove its reason to swap.
+
+\begin{lemma}[A test for a proposed allocation]
+\label{lem:deletion}
+For each ordered pair, let \(B_{ij}(A)\) be the largest positive term in the sum \eqref{eq:gain}, or 0 if there is none. The allocation is EF1 if and only if \(\Delta_{ij}(A)\leq B_{ij}(A)\) for every ordered pair.
+\end{lemma}
+\begin{proof}
+Removing an item erases exactly its term in the sum for that comparison. So the smallest remaining gain is the total gain minus the largest positive term, or the original gain when there is no beneficial deletion.
+\end{proof}
+
+This is an audit the coordinator can perform on any proposed assignment. To check EF2, which permits up to two deletions, subtract the two largest positive terms, or all positive terms if there are fewer than two. Section~\ref{sec:frequency} uses both tests. A fast check of a proposed assignment leaves a separate question, namely whether an assignment that passes can be found.

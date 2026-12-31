@@ -1,0 +1,89 @@
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+\usepackage{ijcai27}
+\ifdefined\XeTeXversion
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{times}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage[switch]{lineno}
+\linenumbers
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\EF}{\ensuremath{\mathrm{EF1}}}
+
+\title{Three's a Crowd: When One Slot Breaks Fairness in Multi-Agent Systems}
+\author{}
+\input{research/facts}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rival-instance.pdf}
+  \caption{Why the coordinator runs out of options. Left: slot utilities for three agents. Middle: the slot holder and one other agent must tie on credits. Right: both credits then go to the holder's rival, leaving a gain of one after the best deletion.}
+  \label{fig:rival}
+\end{figure*}
+
+\section{Introduction}
+\input{sections/introduction}
+
+\section{The Coordinator's Problem}
+\label{sec:model}
+\input{sections/model}
+
+\section{When Can a Coordinator Guarantee EF1?}
+\label{sec:existence}
+\input{sections/existence}
+
+\section{Can the Coordinator Find a Fair Allocation?}
+\label{sec:complexity}
+\input{sections/complexity}
+
+\section{How Often Does EF1 Fail?}
+\label{sec:frequency}
+\input{sections/frequency}
+
+\section{When Every Agent Prefers to Hold Each Item}
+\label{sec:no-chores}
+\input{sections/no-chores}
+
+\section{Implications for Multi-Agent Coordination}
+\label{sec:coordination}
+\input{sections/coordination}
+
+\section{Limitations}
+\input{sections/limitations}
+
+\section{Conclusion}
+\input{sections/conclusion}
+
+\section*{Use of AI}
+\input{sections/use-of-ai}
+
+\bibliographystyle{named}
+\bibliography{references}
+
+\end{document}

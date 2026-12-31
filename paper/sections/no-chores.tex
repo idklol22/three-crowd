@@ -1,0 +1,51 @@
+The three-agent example relies on an agent sometimes preferring to give the slot away. What happens when the coordinator knows that every agent weakly prefers to receive each item, regardless of who the other possible holder is? Even with that information, two agents can disagree on how much a swap would change an outcome. Connor et al.~\shortcite{connor2026} show that this can defeat EF1 for large teams with binary utilities. We give a concrete finite size.
+
+The idea is to draw a random utility profile and count how many assignments pass every pair's audit. If the expected count is below one, at least one profile has zero passing assignments. To make this calculation feasible, we group the assignments by bundle size rather than listing them.
+
+\begin{proposition}[A finite binary no-chores counterexample]
+\label{prop:certificate}
+There exists a binary no-chores instance with \CertificateAgents{} agents and \CertificateItems{} items that has no EF1 allocation.
+\end{proposition}
+\begin{proof}
+Set \(V_i(i,x)=1\) for all agents and items. For every unordered pair \(\{i,j\}\) and item \(x\), independently draw a fair bit \(D_{ij}(x)\), and set
+\[
+ d_{ij}(x)=d_{ji}(x)=D_{ij}(x).
+\]
+This is realized by setting \(V_i(j,x)=V_j(i,x)=1-D_{ij}(x)\), so the utilities are binary and satisfy the no-chores condition.
+
+Fix an allocation with bundle sizes \(s_1,\ldots,s_n\). For the pair \(\{i,j\}\), let \(X_i\) and \(X_j\) count the bits equal to one in their respective bundles. The two gain tests for the pair pass exactly when \(|X_i-X_j|\leq 1\). In fact, if one total exceeds the other, there is a one-valued item in the larger bundle and the best deletion decreases the difference by 1.
+
+With sizes \(s,t\), the random variable \(X_i+(t-X_j)\) is binomial with parameters \(s+t\) and \(1/2\). The probability that both tests pass is therefore
+\begin{equation}
+g(s,t)=2^{-(s+t)}
+       \sum_{k=t-1}^{t+1}\binom{s+t}{k},
+\label{eq:g}
+\end{equation}
+where out-of-range binomial coefficients are zero. This function is symmetric. The audits of different pairs share the same assignment, but their bits were drawn independently. For this fixed assignment, we can multiply their pass probabilities, giving \(\prod_{i<j}g(s_i,s_j)\).
+
+Let \(Z\) count the EF1 allocations in the random instance. For a fixed vector of sizes summing to \(m\), there are \(m!/\prod_i s_i!\) allocations. To bound the resulting sum, use a rational number \(\varphi(s)\) for each integer \(0\leq s\leq m\) and a rational \(\delta\geq 0\) such that
+\begin{equation}
+\log g(s,t)\leq \varphi(s)+\varphi(t)-\delta(s-t)^2
+\label{eq:majorant}
+\end{equation}
+for each pair of sizes. Summing \eqref{eq:majorant} over the unordered pairs uses
+\[
+ \sum_{i<j}(s_i-s_j)^2=n\sum_i s_i^2-m^2 .
+\]
+The resulting upper bound factors by bundle size. Defining
+\[
+ A(z)=\sum_{s=0}^{m}
+ \frac{\exp\!\bigl((n-1)\varphi(s)-\delta n s^2\bigr)}{s!}z^s
+\]
+gives the coefficient bound
+\begin{equation}
+ \mathbb{E}[Z]\leq m!\exp(\delta m^2)[z^m]A(z)^n.
+\label{eq:expected}
+\end{equation}
+
+For \(n=96\) and \(m=337\), the accompanying certificate gives \(\delta=0.04715\) and 338 rational values \(\varphi(s)\) with common denominator \(10^{10}\). We verify \eqref{eq:majorant} by comparing the exact binomial probability \eqref{eq:g} with a lower bound for \(\exp(\varphi(s)+\varphi(t)-\delta(s-t)^2)\). There are \CertificateInequalities{} distinct checks by symmetry.
+
+For \eqref{eq:expected}, we enclose the exponentials by range reduction and Taylor bounds, then multiply the truncated polynomials using outward integer rounding. The fixed-point scales use 1,024 bits for the pair checks and polynomial coefficients and 4,096 bits for the final prefactor. The resulting upper bound is strictly less than \CertificateBound{}. Since \(Z\) is a nonnegative integer and \(\mathbb{E}[Z]<1\), some instance has \(Z=0\).
+\end{proof}
+
+A floating-point linear program was used to search for the majorant. The rational certificate and the integer verifier establish the stated bound independently of the numerical solver's tolerances. The supplementary appendix describes the arithmetic and how to rerun the check. The argument establishes existence at the given size without specifying a failing utility tensor. For three agents, binary utilities with no chores remain covered by the positive result of Aziz et al.~\shortcite{aziz2023}.

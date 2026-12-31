@@ -1,0 +1,65 @@
+For a given assignment the coordinator can inspect each directed comparison. When no assignment is supplied, the question is whether at least one assignment passes. Here the input consists of integer utility values encoded in binary. The previous EFX hardness result of Deligkas et al.~\shortcite{deligkas2024} concerns a stronger test. Their fixed-parameter algorithm for EF1 assumes bounds on both the number of agents and the number of distinct utility values. Here only the number of agents is fixed.
+
+\begin{theorem}
+\label{thm:hardness}
+For every fixed \(n\geq 3\), deciding EF1 existence is NP-complete, even with nonnegative integer utilities and only one item that is not holder-only.
+\end{theorem}
+\begin{proof}
+A proposed allocation can be verified in polynomial time using Lemma~\ref{lem:deletion}.
+
+Reduce from \emph{Partition}, which asks whether a list of positive integers \(a_1,\ldots,a_q\) can be divided into two equal-sum parts. If the total is odd, output the ring instance of Theorem~\ref{thm:ring}. Otherwise write the total as \(2T\).
+
+Create a holder-only item worth \(2a_\ell\) for each input number, one holder-only item worth \(2T-1\), and \(n-2\) large holder-only items with values
+\[
+ D_j=20T\cdot 2^j, \qquad 0\leq j\leq n-3.
+\]
+Write \(C=D_{n-3}\). There is one slot \(c\). It pays \(i\) a utility of \(C\) if \(i\) holds it, \(2C\) if \(i\)'s successor in the ring holds it, and 0 otherwise. All numbers have polynomial encoding length. The credits and large items enter the comparisons only through the values of the assigned bundles. The slot is the sole item whose recipient changes other agents' utilities.
+
+The construction uses the slot to force two equal totals. The large items keep the other agents occupied with one large item each. The single odd item then tests whether the two tied agents received enough of the even credits to encode a partition.
+
+\paragraph{An EF1 allocation yields a partition.}
+Let \(h\) hold the slot and let \(s\) be \(h\)'s successor. With \(W_i\) denoting the total of agent \(i\)'s holder-only items, the two directed swap gains between \(h\) and \(s\) are
+\[
+\Delta_{hs}=W_s-W_h+C,\qquad
+\Delta_{sh}=W_h-W_s+C.
+\]
+No deletion reduces either gain by more than \(C\), so \(W_h=W_s=t\).
+
+Neither tied bundle can contain a large item. Indeed, \(D_j\) exceeds the combined value \(D_j-20T\) of all smaller large items plus the combined value \(6T-1\) of all other holder-only items. If either tied bundle held a large item, the side holding the largest one would have a strictly greater total. The sole odd-valued item also cannot be in either tied bundle, since it would make one total odd and the other even. Hence \(t\) is even and \(2t\leq 4T\).
+
+There are \(n-2\) large items for the other \(n-2\) agents. If any of these agents held two large items, then even after the best deletion, the swap gain from \(s\) toward that agent would be at least \(20T-t>0\). The slot is held by \(h\), so it is outside that comparison. Thus each of the other agents holds exactly one large item.
+
+Let \(a\) hold the odd-valued item. For \(s\) comparing with \(a\), the best deletion removes \(a\)'s large item and leaves swap gain at least \(2T-1-t\). EF1 forces \(t\geq 2T-1\), and parity gives \(t\geq 2T\). Therefore \(t=2T\), and the even-valued items held by \(h\) and \(s\) give two input subsets of sum \(T\).
+
+\paragraph{A partition yields an EF1 allocation.}
+Give \(h\) the slot and the even items from one input subset, and give \(s\) the even items from the other. Give every other agent one large item and give any one of them the odd-valued item.
+
+Check the comparisons by role. Between \(h\) and \(s\), deleting the slot leaves equal totals. From either \(h\) or \(s\) toward another agent, delete that agent's large item. The remaining holder-only value on the other side is at most \(2T-1\), and the slot's contribution, if present in this direction, is nonpositive.
+
+In the reverse comparisons toward \(h\) or \(s\), delete the slot if present. The resulting target value \(2T\) is below any large item. Finally, between two agents holding large items, delete the target agent's large item. Their remaining value is at most \(2T-1\), below the comparing agent's own large item. Hence every ordered pair passes.
+\end{proof}
+
+The proof also enumerates the coordinator's feasible choices on even-total inputs. Let \(\beta\) be the number of subsets of the input indices with sum \(T\), counting complementary subsets separately. Every EF1 allocation is specified by the choice of slot holder, the half assigned to that holder, the permutation of the large items, and the recipient of the odd item. Hence the count is
+\begin{equation}
+\#\mathrm{EF1}=n(n-2)!(n-2)\,\beta.
+\label{eq:count}
+\end{equation}
+The count is zero on odd-total inputs by the separate construction.
+
+\begin{proposition}[Pseudo-polynomial algorithm]
+\label{prop:dp}
+For fixed \(n\), integer utilities, and an integer bound \(W\) on all absolute difference values, EF1 existence can be decided in time polynomial in \(m\) and \(W\), up to polynomial factors for arithmetic and input reading.
+\end{proposition}
+\begin{proof}
+Process the items one at a time. For each ordered pair, the coordinator needs two numbers so far: the accumulated swap gain \(\Delta\) and the largest gain it could erase with one deletion, \(B\). A state records these two numbers for every pair, initially all 0.
+
+For each possible holder of the next item, compute its signed contribution \(d\) to the pair. The state updates to \((\Delta+d,\max(B,d))\). Partial allocations that agree on the state can be merged because every later item acts only through this update. At the end, accept if any state has \(\Delta\leq B\) for every pair.
+
+For one pair \(\Delta\) ranges over \([-mW,mW]\) and \(B\) over \([0,W]\), with integer endpoints. There are at most
+\[
+ \bigl[(2mW+1)(W+1)\bigr]^{n(n-1)}
+\]
+states per layer and \(n\) transitions per state. An instance with no items is accepted directly.
+\end{proof}
+
+Together, these results give weak NP-completeness for each fixed \(n\geq 3\). The dynamic program can benefit from small integer utilities, because fewer distinct gains and deletion values are possible. Its exponent grows with the number of agents, so fixing the team size is important.

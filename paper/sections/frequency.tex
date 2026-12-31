@@ -1,0 +1,53 @@
+The impossibility result tells a coordinator it can fail. It does not tell us how often it will fail for any particular workload. We compare three ways to generate preferences. The comparison between a random slot and a ring slot is especially useful because the two versions can use the same credits. It changes how agents evaluate the slot assignment while keeping the rest of the coordinator's input comparable.
+
+\subsection{Frequency across utility generators}
+
+We generated small teams of three to five agents and batches of three to eight items. For each pair \((n,m)\), we generated \CellTrials{} instances under each of five settings. All intervals below are inclusive, and draws for different entries or credits are independent.
+
+\begin{itemize}
+  \item \textbf{All utilities random.} Each \(V_i(k,x)\) is drawn uniformly from the integers 0 through 10.
+  \item \textbf{Random slot.} The \(m-1\) holder-only credits are drawn uniformly from 1 through 10. The slot's utility for each observer and holder is drawn uniformly from 0 through 20.
+  \item \textbf{Ring slot.} The \(m-1\) holder-only credits are drawn uniformly from 1 through \(C\), for \(C\in\{3,10,100\}\). The slot gives utilities \(C,0,2C\) according to the ring rule. The setting \(C=10\) shares the credit distribution with the random-slot generator.
+\end{itemize}
+
+We used \texttt{mt19937} with seed \(20270101+1000n+10m+k\), where \(k=0,1,2,3,4\) indexes all-random, random-slot, and ring-slot settings in credit-cap order 10, 3, 100. For each instance, the search tried possible assignments until one passed the audit or every candidate had been ruled out. In a ring instance we fixed the holder of the slot by rotational symmetry. For EF1 we also pruned allocations in which the slot holder and its successor had unequal credit totals. The inequalities in the proof of Theorem~\ref{thm:ring} imply this equality for any number of credits with values at most \(C\). For instances with no EF1 allocation, we searched again with the two-deletion test. We checked the optimized search against literal swaps and deletions for both fairness levels on 180 small instances.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/ring-frequency.pdf}
+  \caption{Fraction of ring-slot instances without EF1 for credits worth 1 through 10. Points represent \CellTrials{} instances per agent--item setting. Bars are pointwise 95\% Wilson intervals. The three series are horizontally offset for legibility.}
+  \label{fig:frequency}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Generator & Instances & No EF1\\
+    \midrule
+    All utilities random & \AllRandomTrials & \AllRandomFailures\\
+    Random slot           & \RandomSlotTrials & \RandomSlotFailures\\
+    Ring slot, \(C=3\)    & 360,000 & 41,739\\
+    Ring slot, \(C=10\)   & 360,000 & 112,385\\
+    Ring slot, \(C=100\)  & 360,000 & 269,470\\
+    \bottomrule
+  \end{tabular}
+  \caption{EF1 failures pooled across the 18 agent--item settings for each generator. The counts describe the sampled grids.}
+  \label{tab:frequency}
+\end{table}
+
+\paragraph{Ring-slot failure declines as credits are added.}
+For three items, the ring proof applies whenever the two credit values differ. If the credits are equal, giving one to the slot holder and one to its successor yields EF1. Between these two agents deleting the slot leaves a tie. An empty agent can delete the credit when comparing with the successor. When comparing with the slot holder, its slot difference is \(-C\), which offsets the credit. In the other direction, an agent with a credit can delete the slot when comparing with an empty bundle, leaving a nonpositive gain. The exact failure probability for three items is therefore \(1-1/C\).
+
+Figure~\ref{fig:frequency} shows the trend for \(C=10\). About 90\% of three-item instances fail for each agent count. By six items, the failure rate is between 7.13\% and 8.72\%, and by eight it is below 0.75\% for all three agent counts. A larger credit range is associated with more failures across the grid (Table~\ref{tab:frequency}). In particular, a wider range lowers the chance of a tie between the two credits in the three-item case.
+
+\paragraph{The random baselines rarely fail.}
+We found no EF1 failure among the \AllRandomTrials{} all-random instances. The random-slot setting produced \RandomSlotFailures{} failures among \RandomSlotTrials{} instances. Fourteen occurred with three agents and three items, and two with four agents and four items. The three-agent, three-item random-slot cell had a failure rate of 0.070\% with a pointwise 95\% Wilson interval of [0.042\%, 0.117\%]. With the same credit range and a ring slot, failure in that cell was about 90\%. Every instance in the complete \ExperimentTotal{}-instance experiment had an EF2 allocation.
+
+\subsection{Bounded searches and proof checks}
+
+We used CP-SAT to search for utility tensors for which every allocation fails EF1. For each allocation, at least one ordered pair must have positive integral swap gain after every permitted deletion. Introducing a binary variable for each possible failed pair gives a disjunction for each allocation. In the unrestricted domain the integer bound is on \(V_i(k,x)\); in the no-chores domain it is on \(d_{ij}(x)\geq 0\). Relabeling items or agents preserves feasibility, so we used sorted aggregate scores to break some symmetries. We checked every returned counterexample by enumerating the allocations and performing literal swaps and deletions.
+
+For three agents and three items, the solver ruled out counterexamples with utilities in \(\{0,1,2,3\}\) and found one with utilities in \(\{0,1,2,3,4\}\), matching the bound in Theorem~\ref{thm:ring}. It also found a four-agent, three-item counterexample with utilities in \(\{0,1,2\}\). For three agents and three through six items, the solver ruled out counterexamples with binary utilities in the tested settings. Fifteen of 20 settings resolved. Five timed out, including both seven-item settings. The accompanying files record the domains, status codes, time budgets, and feasible tensors.
+
+Independent checks compared the deletion test with literal swaps and deletions on 6,000 random allocations. For the fixed-agent reduction, the count in \eqref{eq:count} agreed with enumeration on 119 inputs, including 59 with a partition, across \ReductionAllocations{} allocations. The dynamic program and full search also agreed on 400 instances. These checks supplement the proofs and the constructive claims in Sections~\ref{sec:existence} and~\ref{sec:complexity}.

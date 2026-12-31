@@ -1,0 +1,118 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=0.82in]{geometry}
+\ifdefined\XeTeXversion
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\makeatletter
+\@addtoreset{table}{section}
+\makeatother
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Three's a Crowd\par}
+  \vspace{3pt}
+  {\large Supplementary appendix\par}
+\end{center}
+\appendix
+
+\section{Complete frequency results}
+Table~\ref{tab:frequency-all} gives the EF1 failure count in each of the 90 cells in Section~5 of the paper. Each cell contained 20,000 instances. Every instance in the grid had an EF2 allocation. The CSV contains the original counts, cell seeds, and Wilson limits. All-random utilities are independent uniform integers from 0 to 10. Random-slot credits are uniform integers from 1 to 10, and the slot entries are uniform from 0 to 20. Each ring setting draws credits uniformly from 1 to its cap \(C\), with slot utilities \(C,0,2C\) in the ring's specified roles.
+
+\begin{center}
+\begin{tabular}{@{}rrr r rrr@{}}
+  \toprule
+  & & & & \multicolumn{3}{c}{Ring slot, credit cap}\\
+  \cmidrule(l){5-7}
+  Agents & Items & All random & Random slot & 3 & 10 & 100\\
+  \midrule
+  \input{research/appendix-frequency}
+\end{tabular}
+\captionof{table}{Instances without EF1 out of 20,000 in each cell.}
+\label{tab:frequency-all}
+\end{center}
+
+\paragraph{Seeds and intervals.}
+The generator uses \texttt{mt19937} with seed \(20270101+1000n+10m+k\), with \(k\) equal to 0 for all random, 1 for random slot, and 2, 3, 4 for ring caps 10, 3, 100. Let \(\hat p\) be the observed failure rate, \(N=20{,}000\), and \(z=1.95996398454\). The pointwise interval printed in the CSV is
+\[
+ \frac{\hat p+z^2/(2N)\;\pm\;
+ z\sqrt{\hat p(1-\hat p)/N+z^2/(4N^2)}}{1+z^2/N}.
+\]
+The intervals describe uncertainty for a single generator and size cell. The distribution of failures across different generators is summarized descriptively in the paper.
+
+\clearpage
+\section{Bounded counterexample searches}
+For an allocation \(A\) and an ordered pair \((i,j)\), let \(q_x=d_{ij}(x)\) when \(x\in A_j\) and \(q_x=-d_{ij}(x)\) when \(x\in A_i\). Let \(Q=\sum_x q_x\). For each allocation we require at least one pair to fail. An indicator for that pair enforces \(Q-q_x\geq 1\) for every \(x\in A_i\cup A_j\). Pairs with fewer than two contributing terms cannot fail. For a pair with \(b\geq 2\) terms, summing the enforced inequalities gives \((b-1)Q\geq b\), so gain is also positive with zero deletions. Under no chores, a pair can fail only if the target bundle contains at least two items. In the binary-domain retries, the equivalent constraint is simply \(Q\geq 2\).
+
+In the unrestricted domain, each observer's utility vector for an item can be normalized by subtracting its minimum over all holders. This leaves all gains unchanged and preserves the original integer bounds. CP-SAT also orders aggregate item and agent scores, which can be attained by relabeling. The reported solver time limits are per setting, with two workers. Each returned witness was checked over all allocations by literal swaps and deletions.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrl@{}}
+  \toprule
+  Domain & Agents & Items & Cap & Budget (s) & Outcome\\
+  \midrule
+  \input{research/appendix-solver}
+\end{tabular}
+\captionof{table}{All 20 settings. The cap bounds utilities in the unrestricted domain and nonnegative differences in the no-chores domain. A definitive retry supersedes a timeout.}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  Observer & Holder 1 & Holder 2 & Holder 3 & Holder 4\\
+  \midrule
+  \input{research/appendix-witness}
+\end{tabular}
+\captionof{table}{The 4-agent, 3-item witness with cap 2. Each triple is the observer's utility for items 1, 2, and 3 at the designated holder. Literal checking found zero EF1 allocations among all \(4^3=64\).}
+\end{center}
+
+\clearpage
+\section{Exact certificate verification}
+For bundle sizes \(s,t\), the verifier computes the integer numerator \(P=\sum_{k=t-1}^{t+1}\binom{s+t}{k}\) of \(g(s,t)=P/2^{s+t}\). For each pair \(0\le s\le t\le 337\), it encloses the exponential of \(\varphi(s)+\varphi(t)-\delta(s-t)^2\). If the lower endpoint at scale \(S=2^{1024}\) is \(L/S\), the required inequality follows from the integer comparison \(L\,2^{s+t}\geq P\,S\). All 57,291 comparisons pass.
+
+\paragraph{Outward bounds for exponentials.}
+For a nonnegative rational argument, repeatedly halve until the reduced argument is at most \(1/2\). Evaluate the Taylor terms using integer floor and ceiling at each recurrence. Stop when the upper endpoint for the newest term is at most one scaled unit. Subsequent terms decrease by at least a factor of two, so their sum is at most that last term's upper endpoint. Square the resulting positive interval once per halving, rounding the endpoints outward. For a negative argument use reciprocals of the bounds for the positive argument, exchanging endpoints.
+
+\paragraph{Coefficient bound.}
+Write \(A(z)\) for the generating polynomial in the paper and let \(Q(z)=e^{-59}A(e^{38}z)\). Applying the tilt and shift keeps the coefficients on a convenient numerical scale. Then
+\[
+  m!\,e^{\delta m^2}[z^m]A(z)^n
+  =m!\,e^{\delta m^2-38m+59n}[z^m]Q(z)^n.
+\]
+Each coefficient of \(Q\) is rounded upward using the exponential enclosure and exact factorials. The verifier raises the polynomial to the \(n\)th power by repeated multiplication, discarding degrees above \(m\) and rounding each retained coefficient upward. Nonnegativity preserves the upper bounds under multiplication. The prefactor uses a separate 4,096-bit scale. Comparing the resulting integer numerator and denominator gives a bound below 1. The decimal upper bound, rounded upward, is \(0.23204202690117309034\).
+
+\paragraph{Reproduction.}
+From the source archive, run the following. The verifier uses the Python standard library. The rational candidate and the recorded verification output are under \texttt{results/}.
+\begin{verbatim}
+python -m experiments.certificate_verify results/certificate_96_337.json
+\end{verbatim}
+
+\section{Additional checks}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+  \toprule
+  Check & Count\\
+  \midrule
+  Deletion test versus literal swaps & 6,000\\
+  Ring allocations checked for 3--12 agents & 6,075\\
+  Ring allocations independently checked by literal swaps for 3--8 agents & 1,287\\
+  Two-item directed sign patterns exhausted for three agents & 531,441\\
+  Randomized two-item instances & 20,000\\
+  Rival maps exhausted for 3--5 agents & 1,113\\
+  Sampled rival maps with explicit witnesses checked & 13,883\\
+  Allocations enumerated across 119 reduction inputs & 2,027,534\\
+  Dynamic program compared with full search & 400\\
+  \bottomrule
+\end{tabular}
+\captionof{table}{Computational checks accompanying the arguments. The complete implementation and recorded results are included in the source archive.}
+\end{center}
+
+\end{document}

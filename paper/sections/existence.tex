@@ -1,0 +1,75 @@
+\subsection{One slot and two credits}
+
+Fix \(n\geq 3\) and place the agents in a directed ring. Let \(\rho(i)\) be the agent immediately preceding \(i\), whom we call \(i\)'s rival. The items are two holder-only credits worth 1 and 2 and a slot \(c\). For a constant \(C\geq 2\), the slot pays agent \(i\) an amount \(C\) if \(i\) holds it, 0 if \(\rho(i)\) holds it, and \(2C\) otherwise. Thus \(d_{ij}(c)=C\) if \(j=\rho(i)\) and \(-C\) for any other \(j\neq i\). Figure~\ref{fig:rival} displays the instance with \(n=3\) and \(C=2\). Read the ring as a list of whom each agent would least like to see with the slot. Every agent names one rival and is named once.
+
+The two credits are valuable in the ordinary, holder-only sense. Their role is to prevent an equal division between the two agents constrained by the slot. To see the problem in one proposed assignment, give the slot to the agent \(h\) in Figure~\ref{fig:rival}, give the credit worth 2 to \(s\), and give the credit worth 1 to \(r\). Swapping with \(s\) gives \(h\) two extra units from the slot's new holder and two from the credit. Setting aside either item leaves a gain of two. The proof works through all assignments without naming each candidate.
+
+\begin{theorem}[Three-item obstruction]
+\label{thm:ring}
+For every \(n\geq 3\), the ring instance has no EF1 allocation. In particular, the instance can have integer utilities in \(\{0,\ldots,4\}\).
+\end{theorem}
+\begin{proof}
+Suppose an EF1 allocation exists. Let \(h\) hold the slot, let \(r=\rho(h)\), and let \(s\) be the agent with \(\rho(s)=h\). These agents are distinct. Let \(W_i\) be the total value of the credits held by \(i\).
+
+\textbf{The holder's comparison.}
+If \(h\) swaps with any \(a\notin\{h,r\}\), the slot moves to a recipient that \(h\) prefers and contributes \(C\) to the gain. The credits contribute \(W_a-W_h\). Deleting the slot removes \(C\) from the gain, and no credit can remove more. The smallest remaining gain is \(W_a-W_h\), so EF1 requires \(W_a\leq W_h\).
+
+\textbf{The comparison back to the holder.}
+Agent \(s\) currently sees its rival holding the slot. Swapping with \(h\) gives \(s\) the slot and contributes \(C\) to its gain. Again the best deletion removes a contribution worth \(C\), leaving the comparison of credits. EF1 requires \(W_h\leq W_s\). The first step included \(a=s\), so the two credit totals must tie.
+
+\textbf{The comparison the slot cannot help.}
+Two disjoint bundles of credits worth 1 and 2 can tie only at zero. Since every agent other than \(h,r\) has credit total at most \(W_h=0\), \(r\) receives both credits. The slot belongs to neither \(s\) nor \(r\). Their comparison uses only the credits. Agent \(s\) gains 3 from swapping, and deleting the larger credit leaves a gain of 1. This contradicts EF1.
+\end{proof}
+
+\subsection{Why two items are different}
+
+\begin{lemma}[Two-item guarantee]
+\label{lem:two-items}
+For any number of agents, every instance with at most two items admits an EF1 allocation.
+\end{lemma}
+\begin{proof}
+With at most one item, any allocation is EF1. For two items \(x,y\), first give both to some agent \(k\). Every comparison that can fail involves \(k\) and an empty agent \(i\). When there are only two terms in \eqref{eq:gain}, failure occurs exactly when both are strictly positive. Thus a comparison from \(i\) to \(k\) fails only if \(d_{ik}(x),d_{ik}(y)>0\), and a comparison from \(k\) to \(i\) fails only if \(d_{ki}(x),d_{ki}(y)<0\).
+
+If a comparison fails, select such an \(i\) and split the items between \(i\) and \(k\). Each comparison involving a third agent has at most one contributing item, so it passes. If both \(d_{ik}\) values are positive, the comparison from \(i\) to \(k\) passes in both orientations of the split. If both \(d_{ki}\) values are negative, the comparison from \(k\) to \(i\) passes in both orientations. In either case, the remaining direction can fail in at most one orientation. A failure requires a strictly negative difference on the comparing agent's item and a strictly positive difference on the other's item. Reversing the split exchanges those signs. At least one orientation therefore passes all comparisons.
+\end{proof}
+
+\begin{corollary}[Exact existence threshold]
+\label{cor:threshold}
+For positive \(n\) and nonnegative \(m\), every instance with \(n\) agents and \(m\) items admits an EF1 allocation if and only if \(n\leq 2\) or \(m\leq 2\).
+\end{corollary}
+\begin{proof}
+One agent needs no comparison, and two agents are covered by Aziz et al.~\shortcite{aziz2023}. Lemma~\ref{lem:two-items} covers at most two items. For \(n,m\geq 3\), use Theorem~\ref{thm:ring} and add \(m-3\) items worth zero to every agent for every holder. These items affect neither swap gains nor the best reductions.
+\end{proof}
+
+Figure~\ref{fig:threshold} separates the coordinator's unconditional guarantee from the sizes that admit a counterexample. In the shaded region, the result leaves room for individual profiles that pass. It rules out promising success based on team size and item count alone.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/existence-threshold.pdf}
+  \caption{When EF1 is guaranteed with recipient-dependent utilities. Every pair of dimensions in the shaded cell admits a counterexample. Zero items also guarantee EF1.}
+  \label{fig:threshold}
+\end{figure}
+
+\subsection{Which rival maps cause failure?}
+
+Now fix the credits at 1 and 2 and the slot magnitude at \(C=2\). Allow each agent to name any other agent as a rival, so \(\rho\) need not form a ring. The obstruction requires two different roles around any holder: someone it names and someone who names it. The next result says exactly when every choice of slot holder is trapped by those roles.
+
+\begin{theorem}[Rivalry characterization]
+\label{thm:rivals}
+The three-item instance has no EF1 allocation exactly when \(\rho\) is onto and has no mutual pair. Equivalently, the directed rival map must decompose into cycles of length at least three.
+\end{theorem}
+\begin{proof}
+If \(\rho\) is onto, then for any slot holder \(h\) there is an agent \(s\) with \(\rho(s)=h\). The absence of a mutual pair ensures \(s\neq\rho(h)\). The proof of Theorem~\ref{thm:ring} uses just these rival relations, so it gives a contradiction again.
+
+If some \(u\) is never named as a rival, give \(u\) the slot and the credit worth 2, and give \(r=\rho(u)\) the credit worth 1. Agent \(u\)'s swap gain is \(-3\) toward \(r\) and 0 toward an empty agent. Every agent comparing with \(u\) has slot difference \(-2\), so the slot offsets the entire credit in \(u\)'s bundle. Comparisons with \(r\) from an empty agent pass after deleting the single credit. All other comparisons have nonpositive gain.
+
+In the remaining case \(\rho\) is onto and there is a mutual pair \(h,s\). Because a surjection on the finite set \(N\) is a bijection, only \(s\) names \(h\) as a rival. Give \(h\) the slot and credit 1, and give \(s\) credit 2. The swap gain from \(h\) to \(s\) is \(-1\). The swap gain from \(s\) to \(h\) is 1 and deleting the slot removes it. An empty agent comparing with \(h\) has gain \(-1\), and \(h\) comparing with an empty agent can delete the slot. Comparisons from an empty agent to \(s\) pass after deleting credit 2. All remaining gains are nonpositive.
+\end{proof}
+
+\begin{proposition}[Perturbation stability]
+\label{prop:stable}
+In the ring instance with \(C=2\), failure persists if every utility entry changes by at most \(\varepsilon<1/6\) in absolute value.
+\end{proposition}
+\begin{proof}
+For every allocation, Theorem~\ref{thm:ring} gives an ordered comparison whose residual gain is positive for every allowed deletion. Each such gain is an integer, hence at least 1. A difference \(d_{ij}(x)\) changes by at most \(2\varepsilon\), and any residual gain involves at most three terms. Its change is at most \(6\varepsilon<1\), so the same comparison still fails.
+\end{proof}

@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.cpp text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+results/** -text
+paper/figures/*.pdf binary
+paper/ijcai27.sty -text
+paper/named.bst -text

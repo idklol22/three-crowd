@@ -1,0 +1,5 @@
+{"agents": 3, "items": 4, "cap": 3, "no_chores": false, "solver": "UNKNOWN", "time_limit_s": 120, "workers": 2, "elapsed_s": 120.131, "blockers": 432}
+{"agents": 3, "items": 5, "cap": 2, "no_chores": false, "solver": "UNKNOWN", "time_limit_s": 120, "workers": 2, "elapsed_s": 120.654, "blockers": 1392}
+{"agents": 4, "items": 6, "cap": 4, "no_chores": true, "solver": "UNKNOWN", "time_limit_s": 120, "workers": 2, "elapsed_s": 120.697, "blockers": 5676}
+{"agents": 3, "items": 7, "cap": 1, "no_chores": false, "solver": "UNKNOWN", "time_limit_s": 120, "workers": 2, "elapsed_s": 121.259, "blockers": 13032}
+{"agents": 3, "items": 7, "cap": 4, "no_chores": true, "solver": "UNKNOWN", "time_limit_s": 120, "workers": 2, "elapsed_s": 120.906, "blockers": 9666}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+reruns/
+*.exe
+*.aux
+*.bbl
+*.blg
+*.out
+*.xdv
+paper/*.log
+paper/*.pdf
+!paper/figures/*.pdf

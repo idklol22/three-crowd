@@ -1,0 +1,4 @@
+{"agents": 3, "items": 5, "cap": 1, "no_chores": false, "solver": "INFEASIBLE", "time_limit_s": 150, "workers": 2, "elapsed_s": 3.002, "blockers": 1392}
+{"agents": 3, "items": 6, "cap": 4, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 150, "workers": 2, "elapsed_s": 44.583, "blockers": 2838}
+{"agents": 3, "items": 6, "cap": 1, "no_chores": false, "solver": "INFEASIBLE", "time_limit_s": 150, "workers": 2, "elapsed_s": 125.435, "blockers": 4296}
+{"agents": 3, "items": 7, "cap": 1, "no_chores": false, "solver": "UNKNOWN", "time_limit_s": 150, "workers": 2, "elapsed_s": 150.52, "blockers": 13032}

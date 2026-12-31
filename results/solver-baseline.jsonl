@@ -1,0 +1,15 @@
+{"agents": 3, "items": 3, "cap": 1, "no_chores": false, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.076, "blockers": 120}
+{"agents": 3, "items": 3, "cap": 4, "no_chores": false, "solver": "OPTIMAL", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.091, "blockers": 120, "witness": [[[0, 2, 0], [1, 0, 4], [2, 4, 1]], [[2, 4, 4], [1, 2, 2], [0, 0, 0]], [[3, 0, 4], [0, 4, 0], [1, 2, 3]]], "literal_ef1_allocations": 0}
+{"agents": 3, "items": 3, "cap": 3, "no_chores": false, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.203, "blockers": 120}
+{"agents": 4, "items": 3, "cap": 2, "no_chores": false, "solver": "OPTIMAL", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.204, "blockers": 240, "witness": [[[1, 1, 1], [2, 1, 2], [2, 0, 0], [0, 2, 2]], [[2, 1, 2], [1, 1, 1], [0, 2, 2], [2, 0, 0]], [[2, 2, 0], [0, 0, 2], [1, 1, 1], [0, 1, 0]], [[0, 0, 2], [2, 2, 0], [0, 1, 0], [1, 1, 1]]], "literal_ef1_allocations": 0}
+{"agents": 3, "items": 3, "cap": 8, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.005, "blockers": 42}
+{"agents": 3, "items": 4, "cap": 8, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.023, "blockers": 198}
+{"agents": 3, "items": 4, "cap": 1, "no_chores": false, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.481, "blockers": 432}
+{"agents": 3, "items": 5, "cap": 6, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.388, "blockers": 786}
+{"agents": 4, "items": 4, "cap": 6, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.02, "blockers": 396}
+{"agents": 4, "items": 5, "cap": 4, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.936, "blockers": 1572}
+{"agents": 5, "items": 5, "cap": 4, "no_chores": true, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 0.19, "blockers": 2620}
+{"agents": 3, "items": 4, "cap": 2, "no_chores": false, "solver": "INFEASIBLE", "time_limit_s": 90, "workers": 2, "elapsed_s": 84.23, "blockers": 432}
+{"agents": 3, "items": 5, "cap": 1, "no_chores": false, "solver": "UNKNOWN", "time_limit_s": 90, "workers": 2, "elapsed_s": 90.135, "blockers": 1392}
+{"agents": 3, "items": 6, "cap": 1, "no_chores": false, "solver": "UNKNOWN", "time_limit_s": 90, "workers": 2, "elapsed_s": 90.363, "blockers": 4296}
+{"agents": 3, "items": 6, "cap": 4, "no_chores": true, "solver": "UNKNOWN", "time_limit_s": 90, "workers": 2, "elapsed_s": 90.241, "blockers": 2838}

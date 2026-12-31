@@ -1,0 +1,10 @@
+{
+  "agents": 96,
+  "items": 337,
+  "pair_inequalities_checked": 57291,
+  "fixed_point_bits": 1024,
+  "prefactor_bits": 4096,
+  "upper_bound": "0.23204202690117309034",
+  "bound_below_one": true,
+  "damaged_certificate_rejected": true
+}

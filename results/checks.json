@@ -1,0 +1,38 @@
+{
+  "seed": 20270101,
+  "literal_vs_deletion": 6000,
+  "ring": {
+    "allocations_deletion": 6075,
+    "allocations_literal": 1287
+  },
+  "two_items_three_agents_exhaustive_sign_patterns": 531441,
+  "two_item_random": 20000,
+  "two_agent_random": 4000,
+  "perturbed_ring": 4000,
+  "rivalry_exhaustive": {
+    "3": {
+      "ef1": 6,
+      "no_ef1": 2
+    },
+    "4": {
+      "ef1": 75,
+      "no_ef1": 6
+    },
+    "5": {
+      "ef1": 1000,
+      "no_ef1": 24
+    }
+  },
+  "rivalry_witness_samples": 13883,
+  "reduction": {
+    "no_partition": 60,
+    "allocations": 2027534,
+    "odd_total": 35,
+    "partition": 59,
+    "even_total": 84
+  },
+  "dynamic_program": {
+    "no_ef1": 100,
+    "ef1": 300
+  }
+}
